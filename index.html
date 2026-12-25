@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ask Keshav, the final website</title>
+<meta name="claude:search" content="Interactive board of the finished Ask Keshav booking website, shown on a computer and on a phone side by side. Both work: scroll, open the questions, pretend to pay, pick a time circled by a red thread, fill the form, join the waiting list. Nothing is charged or booked.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="site/icon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Host+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}body{margin:0;background:#26302B;color:#EDF2EC;font:17px/1.45 "Host Grotesk",system-ui,sans-serif}h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.top,.pair{width:min(100% - 48px,1720px);margin-inline:auto}.top{padding-top:26px}h1{font-size:32px;font-weight:600;letter-spacing:-.035em;line-height:1.1}.top p{color:#BECABF;margin-top:6px}
+.top a{color:inherit}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.row button{min-height:44px;padding:8px 15px;border:1px solid #6C7B72;background:none}.row button:hover{background:#EDF2EC;color:#151A18}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,26vw,390px);gap:26px;align-items:start;padding:22px 0 50px}h2{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.scr{position:relative;overflow:hidden;background:#E6EBE5;border:8px solid #0E1210;border-radius:18px;box-sizing:content-box;width:calc(100% - 16px)}.pc{aspect-ratio:1280/800}.ph{aspect-ratio:390/800;border-radius:38px}iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}.pc iframe{width:1280px;height:800px}.ph iframe{width:390px;height:800px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.bar h2{margin:0}.bar button{min-height:44px;padding:8px 15px;border:1px solid #6C7B72;background:none}.bar button:hover{background:#EDF2EC;color:#151A18}
+article.full{position:fixed!important;inset:0;z-index:9;max-width:none!important;width:100%;height:100%;background:#26302B;display:flex;flex-direction:column}.full .bar{margin:0;padding:6px 14px}.full .scr{flex:1;border:0;border-radius:0;width:100%;aspect-ratio:auto}.full iframe{width:100%!important;height:100%!important;transform:none!important}
+.full .ph{width:min(100%,430px);margin-inline:auto}
+.tabs,.zoom{display:none}
+@media(max-width:820px){.top,.pair{width:min(100% - 32px,560px)}.top{padding-top:20px}h1{font-size:27px}.top p{font-size:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border:1px solid #6C7B72}.tabs button{min-height:50px;border:0;background:none;font-weight:600}.tabs button[aria-pressed=true]{background:#EDF2EC;color:#151A18}
+.row{flex-wrap:nowrap;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row button{flex:none}
+.pair{display:block;position:relative;padding:18px 0 40px}.bar h2{display:none}.bar{justify-content:flex-end}#pc .bar{display:none}.full .bar h2{display:block}.full .bar{justify-content:space-between}.pc{aspect-ratio:1280/1700}.pc iframe{height:1700px}article{width:100%}#phone{max-width:420px;margin-inline:auto}
+body:not(.pcv) #pc,.pcv #phone{position:absolute;left:-300vw;top:0}.pc{border-width:6px;border-radius:12px;width:calc(100% - 12px)}
+.pcv .zoom{display:flex;gap:14px;align-items:center;margin-top:14px;color:#BECABF;font-size:15px}.zoom button{flex:none;min-height:46px;padding:8px 18px;border:1px solid #6C7B72;background:none;color:#EDF2EC}
+.big #pc{overflow-x:auto}.big .pc{width:900px}}
+</style></head><body>
+<div class="top"><h1>The final website, on a computer and a phone</h1><p>Both work. Scroll, click, book. Nothing real is paid or booked. The live website is <a href="https://askkeshav.in" target="_blank" rel="noopener">askkeshav.in</a>.</p>
+<div class="tabs" role="group" aria-label="Choose a screen"><button type="button" data-v="" aria-pressed="true">Phone</button><button type="button" data-v="pcv" aria-pressed="false">Computer</button></div>
+<div class="row" role="group" aria-label="Show this part on both"><button type="button" data-j="top">First screen</button><button type="button" data-j="fit">Who it’s for</button><button type="button" data-j="call">The 60 minutes</button><button type="button" data-j="offer">Price</button><button type="button" data-j="faq">Questions</button><button type="button" data-j="time">Pick a time</button><button type="button" data-j="booked">Booked</button><button type="button" data-j="full">Waiting list</button></div></div>
+<div class="pair"><article id="pc"><div class="bar"><h2>Computer</h2><button type="button" data-f="pc">Full screen</button></div><div class="scr pc"><iframe src="site/index.html" title="Working page on a computer"></iframe></div></article><div class="zoom"><button type="button" data-z>Zoom in</button><p>This is how it looks on a computer.</p></div><article id="phone"><div class="bar"><h2>Phone</h2><button type="button" data-f="phone">Full screen</button></div><div class="scr ph"><iframe src="site/index.html" title="Working page on a phone"></iframe></div></article></div>
+<script>{const F=[...document.querySelectorAll('iframe')],fit=()=>F.forEach(f=>f.style.transform=`scale(${f.parentNode.clientWidth/f.offsetWidth})`);fit();new ResizeObserver(fit).observe(document.body);
+const full=(m,on)=>{m.classList.toggle('full',on);m.querySelector('[data-f]').textContent=on?'Close':'Full screen';document.body.style.overflow=on?'hidden':'';if(on)m.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});fit()};
+const shut=()=>{const m=document.querySelector('.full');if(m)full(m,false)};addEventListener('keydown',e=>{if(e.key=='Escape')shut()});document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)shut()});
+document.addEventListener('click',e=>{const j=e.target.closest('[data-j]')?.dataset.j;if(j)F.forEach(f=>f.contentWindow.postMessage({jump:j},'*'));
+const b=e.target.closest('button'),c=document.body.classList;if(b?.dataset.v!=null){c.toggle('pcv',!!b.dataset.v);document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b))}
+if(b?.dataset.z!=null){const on=c.toggle('big');b.textContent=on?'Zoom out':'Zoom in';b.nextElementSibling.textContent=on?'Slide sideways to see the rest.':'This is how it looks on a computer.'}
+const m=b?.dataset.f&&document.getElementById(b.dataset.f);if(m)full(m,!m.classList.contains('full'));fit()})}</script></body></html>
